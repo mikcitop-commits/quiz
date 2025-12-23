@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Новорічна вікторина</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: url("фон.jpg") no-repeat center center fixed;
+            background-size: cover;
+            color: #fff;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(0, 0, 0, 0.65);
+            max-width: 600px;
+            margin: 80px auto;
+            padding: 30px;
+            border-radius: 15px;
+        }
+
+        h1, h2 {
+            margin-bottom: 20px;
+        }
+
+        .answers {
+            text-align: left;
+            margin-top: 20px;
+        }
+
+        .answers label {
+            display: block;
+            margin: 10px 0;
+            cursor: pointer;
+        }
+
+        button {
+            margin-top: 20px;
+            padding: 10px 25px;
+            font-size: 16px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            background: #ffcc00;
+        }
+
+        button:hover {
+            background: #ffd633;
+        }
+
+        .result img {
+            max-width: 100%;
+            border-radius: 15px;
+            margin-top: 20px;
+        }
+
+        /* ===== Анімації ===== */
+
+        .fade-in {
+            opacity: 0;
+            transform: scale(0.95);
+            animation: fadeIn 1.5s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .hint {
+            margin-top: 15px;
+            font-size: 20px;
+            font-weight: bold;
+            animation: fadeIn 2s ease forwards;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container" id="quiz">
+    <h1 id="question"></h1>
+    <div class="answers" id="answers"></div>
+    <button onclick="checkAnswer()">Далі</button>
+</div>
+
+<script>
+    const questions = [
+        {
+            text: "Питання 1: Де знаходиться Україна?",
+            options: [
+                { text: "в Європі", correct: true },
+                { text: "в Азії", correct: false },
+                { text: "в Африці", correct: false },
+                { text: "в Антарктиді", correct: false }
+            ],
+            multiple: false
+        },
+        {
+            text: "Питання 2: Які країни є сусідами України?",
+            options: [
+                { text: "Японія, Китай", correct: false },
+                { text: "Польща, Білорусь", correct: true },
+                { text: "Швейцарія, Франція", correct: false },
+                { text: "Молдова, Росія", correct: true }
+            ],
+            multiple: true
+        },
+        {
+            text: "Питання 3: Державні символи України — це",
+            options: [
+                { text: "вишиванка, рушник, вінок", correct: false },
+                { text: "герб, прапор, гімн", correct: true },
+                { text: "калина, верба, мальви", correct: false }
+            ],
+            multiple: false
+        }
+    ];
+
+    let currentQuestion = 0;
+
+    function loadQuestion() {
+        const q = questions[currentQuestion];
+        document.getElementById("question").innerText = q.text;
+        const answersDiv = document.getElementById("answers");
+        answersDiv.innerHTML = "";
+
+        q.options.forEach((option, index) => {
+            const inputType = q.multiple ? "checkbox" : "radio";
+            answersDiv.innerHTML += `
+                <label>
+                    <input type="${inputType}" name="answer" value="${index}">
+                    ${option.text}
+                </label>
+            `;
+        });
+    }
+
+    function checkAnswer() {
+        const q = questions[currentQuestion];
+        const inputs = document.querySelectorAll("input[name='answer']");
+        let correct = true;
+
+        inputs.forEach((input, index) => {
+            if (input.checked !== q.options[index].correct) {
+                correct = false;
+            }
+        });
+if (correct) {
+            currentQuestion++;
+            if (currentQuestion < questions.length) {
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        } else {
+            alert("❌ Неправильно. Спробуй ще раз!");
+        }
+    }
+
+    function showResult() {
+        document.getElementById("quiz").innerHTML = `
+            <h1 class="fade-in">🎉 Молодець! 🎉</h1>
+            <h2 class="fade-in">Тепер шукай подарунок тут</h2>
+
+            <div class="result fade-in">
+                <img src="плита.jpg" alt="Подарунок">
+                <div class="hint">👀 Подивись всередину</div>
+            </div>
+        `;
+    }
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
